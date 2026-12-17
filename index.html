@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>半小时 · 周计划 v1.0.0</title><link rel="stylesheet" href="style.css"><script defer src="schedule.js"></script><script defer src="desktop-app.js"></script></head>
+<body class="plannerCollapsed"><main class="appShell">
+<header class="appHeader">
+  <h1>周计划</h1><span id="weekLabel" class="weekLabel"></span>
+  <section class="currentStatus" aria-label="当前安排"><span id="clock"></span><strong id="status">正在读取时间…</strong></section>
+  <div class="headerActions"><button id="jump" class="plannerAction" title="回到今天">今天</button><button id="togglePlanner" class="quietButton" aria-expanded="false" aria-controls="plannerPanel"><span id="toggleLabel">展开周计划</span><span class="toggleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16"/><path class="panelChevron" d="m12 9 3 3-3 3"/></svg></span></button>
+    <details id="moreMenu" class="moreMenu"><summary aria-label="更多操作" title="更多操作">⋯</summary><div class="menuContent"><button id="toggleTheme" aria-pressed="false">切换深色</button><button id="today">回到今天</button><button id="history">周历史记录</button><button id="import">导入备份</button><button id="export">导出计划</button><p id="count" class="menuFootnote"></p><p id="historySummary" class="menuFootnote">记录每周的计划分配</p></div></details>
+  </div>
+</header>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div class="workspace" id="workspace">
+  <section id="plannerPanel" class="plannerPanel" aria-label="每周计划编辑区" hidden>
+    <section id="scroll" class="scroll" aria-label="一周时间表，可滚动查看" tabindex="0"><div id="week" class="week"><div id="headers" class="headers"></div><div id="grid" class="grid"></div></div></section>
+    <section class="componentLibrary" aria-label="组件库"><button id="toggleLibrary" class="libraryLabel" aria-expanded="true" aria-controls="componentList" title="展开或收起组件库">组件库</button><div id="componentList" class="componentList"></div></section>
+  </section>
+  <aside class="agendaPanel" aria-label="当日待办">
+    <div class="agendaHeader"><h2><strong>当日待办</strong><span id="agendaDate">今天</span><span id="agendaWeekday"></span></h2><div class="dateControls"><button id="prevDate" aria-label="前一天">‹</button><button id="nextDate" aria-label="后一天">›</button></div></div>
+    <div class="agendaOverview"><span id="agendaSummary">暂无事项</span><button id="addOneOff" class="addOneOff">＋ 临时待办</button></div>
+    <div id="agenda" class="agendaList"></div>
+    <div class="agendaFootnote">双击修改名称 · 完成状态自动保存</div>
+  </aside>
+</div>
+</main>
+<div class="notice" id="notice" role="status" aria-live="polite" hidden><span id="noticeText"></span><button type="button" id="dismissNotice" aria-label="关闭提示">×</button></div>
+<dialog id="oneOffDialog"><form id="oneOffForm">
+ <div class="dialogTop"><div><p class="eyebrow">指定日期 · 不重复</p><h2 id="oneOffHeading">添加临时待办</h2></div><button type="button" id="closeOneOff" aria-label="关闭">✕</button></div>
+ <label>事项名称<input required maxlength="100" id="oneOffTitle" placeholder="例如：项目会议"></label>
+ <label>日期<input required type="date" id="oneOffDate"></label>
+ <div class="timeFields"><label>开始时间<select id="oneOffStart"></select></label><label>结束时间<select id="oneOffEnd"></select></label></div>
+ <label>类别<select id="oneOffCategory"><option>休息</option><option selected>工作学习</option><option>餐饮生活</option><option>运动健康</option><option>娱乐社交</option><option>通勤外出</option><option>其他</option></select></label>
+ <label class="check"><input type="checkbox" id="oneOffRemind" checked>需要系统提醒（开始前 30 分钟和开始时）</label>
+ <p id="oneOffError" role="alert"></p><div class="footer"><span class="grow"></span><button class="primary" type="submit">保存临时待办</button></div>
+</form></dialog>
+<dialog id="historyDialog"><div class="dialogTop"><div><p class="eyebrow">每周计划快照</p><h2>历史记录</h2></div><button type="button" id="closeHistory" aria-label="关闭">✕</button></div><p class="small">这里只保存每周的计划分配，不记录完成情况。之后修改模板不会覆盖已经保存的历史周。</p><div id="historyList" class="historyList"></div></dialog>
+<dialog id="deleteDialog" aria-labelledby="deleteHeading" aria-describedby="deleteDescription">
+ <h2 id="deleteHeading">确认删除</h2><p id="deleteDescription"></p>
+ <div class="footer"><span class="grow"></span><button type="button" id="cancelDelete">取消</button><button type="button" id="confirmDelete" class="danger">确认删除</button></div>
+</dialog>
+</body></html>
